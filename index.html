@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HCI 10-minute revision</title>
+<meta name="claude:search" content="A ten-minute revision page for OCR Cambridge National IT R050 Topic Area 2, Human Computer Interface in everyday life. Pupils step through four short topics, each with three key points, an exam trap and two multiple-choice questions with instant feedback, then a separate flashcards section. Calm, low-clutter study page with a progress bar and score summary.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, clear study page for low-attaining Year 10s - one thing on screen at a time
+   IDEA: a revision card deck you work through in order, like a pocket flashcard pack
+   PICTURE: the active topic card itself; a simple device outline marks each topic
+   COLOUR and TYPE: soft white ground, near-black ink, one deep teal accent; blue/orange (not red/green) for right/wrong, always with words + icons; Lexend for readability
+   LAYOUT: one centred 720px column, steps across the top, nothing beside the card */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f7f4,#15191b);--card:light-dark(#ffffff,#1f2528);--ink:light-dark(#1b1f22,#eef1ef);--soft:light-dark(#4a5357,#b7c0c2);
+--line:light-dark(#d9dedb,#343c40);--acc:light-dark(#0f6b6b,#5cc8c4);--accbg:light-dark(#e3f1f0,#1c3434);
+--ok:light-dark(#1d4ed8,#8fb4ff);--okbg:light-dark(#e6edff,#1d2742);--no:light-dark(#b45309,#ffb067);--nobg:light-dark(#fdf0e2,#3a2a1a);
+--trap:light-dark(#fff6dc,#332c16);--trapline:light-dark(#d9a400,#bf9a2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Lexend,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+b,strong{font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{max-width:760px;margin:0 auto;padding:28px 16px 8px}
+.top h1{font-size:clamp(26px,5vw,36px);line-height:1.1;margin:0 0 6px;font-weight:600;text-wrap:balance}
+.top p{margin:0;color:var(--soft)}
+.steps{display:flex;gap:6px;margin:20px 0 6px;flex-wrap:wrap}
+.step{flex:1 1 110px;min-height:44px;border:2px solid var(--line);background:var(--card);border-radius:10px;padding:6px 10px;text-align:left;font-size:14px;line-height:1.25}
+.step span{display:block;font-size:13px;color:var(--soft)}
+.step[aria-current=true]{border-color:var(--acc);background:var(--accbg)}
+.step.done{border-color:var(--acc)}
+.step.done::after{content:" ✓";color:var(--acc);font-weight:600}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .4s}
+</style>
+<header class="top">
+  <h1>HCI in everyday life: 10-minute revision</h1>
+  <p>R050 Topic Area 2. Four short topics, then flashcards. About 2 minutes each.</p>
+  <nav class="steps" id="steps" aria-label="Topics"></nav>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+</header>
+
+<style>
+main{max-width:760px;margin:0 auto;padding:12px 16px 48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,4vw,30px)}
+.head{display:flex;gap:16px;align-items:center;margin-bottom:14px}
+.head svg{flex:none;width:64px;height:64px}
+.head h2{font-size:clamp(22px,4vw,28px);line-height:1.15;margin:0;font-weight:600}
+.head small{display:block;color:var(--soft);font-size:14px}
+h3{font-size:18px;margin:26px 0 10px;font-weight:600}
+ul.key{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+ul.key li{padding:10px 14px;border-left:4px solid var(--acc);background:var(--accbg);border-radius:0 10px 10px 0}
+.trap{margin-top:14px;padding:12px 14px;background:var(--trap);border:2px dashed var(--trapline);border-radius:10px}
+.trap b{display:block}
+.fc{border:2px solid var(--line);border-radius:14px;min-height:150px;padding:18px;display:grid;place-items:center;text-align:center;background:var(--bg);transition:background .25s}
+.fc.flip{background:var(--accbg);border-color:var(--acc)}
+.fc .q{font-size:19px;font-weight:500}
+.fc .a{font-size:18px}
+.fc .tag{display:inline-block;font-size:13px;color:var(--acc);border:1px solid var(--acc);border-radius:20px;padding:2px 10px;margin-bottom:10px}
+.fc{min-height:190px}
+.btn[disabled]{opacity:.4;cursor:default}
+.fcbar{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--acc);background:var(--card);font-weight:500}
+.btn.main{background:var(--acc);color:light-dark(#fff,#0d1a1a)}
+.fcbar .count{margin-left:auto;color:var(--soft);font-size:14px}
+.mcq{margin-top:16px}
+.mcq p{margin:0 0 10px;font-weight:500}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;min-height:48px;padding:10px 14px;border:2px solid var(--line);border-radius:10px;background:var(--card)}
+.opt .l{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--bg);font-weight:600;font-size:15px}
+.opt:hover:not([disabled]){border-color:var(--acc)}
+.opt[disabled]{cursor:default}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--no);background:var(--nobg)}
+.fb{margin-top:10px;padding:12px 14px;border-radius:10px;display:none}
+.fb.show{display:block}
+.fb.right{background:var(--okbg);border-left:4px solid var(--ok)}
+.fb.wrong{background:var(--nobg);border-left:4px solid var(--no)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+.end{text-align:center}
+.end .score{font-size:clamp(40px,9vw,56px);font-weight:600;color:var(--acc);line-height:1.05;margin:8px 0}
+.tips{text-align:left;display:grid;gap:10px;margin:18px 0}
+.tips div{padding:12px 14px;border-radius:10px;background:var(--accbg)}
+</style>
+<main><section class="card" id="view" aria-live="polite"></section></main>
+
+<script>
+{
+const icons={
+ purpose:'<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="10" width="48" height="34" rx="5" fill="var(--accbg)" stroke="var(--acc)" stroke-width="3"/><path d="M22 54h20M32 44v10" stroke="var(--acc)" stroke-width="3" stroke-linecap="round"/><path d="M20 27l8 6 16-14" fill="none" stroke="var(--acc)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ hardware:'<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="18" y="4" width="28" height="56" rx="6" fill="var(--accbg)" stroke="var(--acc)" stroke-width="3"/><rect x="23" y="11" width="18" height="34" rx="2" fill="none" stroke="var(--acc)" stroke-width="2.5"/><circle cx="32" cy="52" r="3" fill="var(--acc)"/></svg>',
+ software:'<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="10" width="52" height="44" rx="6" fill="var(--accbg)" stroke="var(--acc)" stroke-width="3"/><path d="M6 21h52" stroke="var(--acc)" stroke-width="3"/><rect x="13" y="28" width="16" height="18" rx="2" fill="var(--acc)" opacity=".35"/><path d="M35 30h16M35 37h16M35 44h10" stroke="var(--acc)" stroke-width="3" stroke-linecap="round"/></svg>',
+ cards:'<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="8" width="40" height="30" rx="5" fill="var(--accbg)" stroke="var(--acc)" stroke-width="3" transform="rotate(8 34 23)"/><rect x="8" y="22" width="40" height="30" rx="5" fill="var(--card)" stroke="var(--acc)" stroke-width="3"/><path d="M18 34h20M18 41h12" stroke="var(--acc)" stroke-width="3" stroke-linecap="round"/></svg>',
+ interact:'<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="var(--accbg)" stroke="var(--acc)" stroke-width="3"/><path d="M26 44V24a4 4 0 0 1 8 0v12l8 2a4 4 0 0 1 3 5l-2 7H30z" fill="var(--card)" stroke="var(--acc)" stroke-width="3" stroke-linejoin="round"/></svg>'
+};
+const T=[
+{id:'purpose',code:'2.1',title:'Purpose of a HCI',
+ key:['A <b>HCI</b> (Human Computer Interface) is how a person and a device talk to each other.','Its purpose is to let the user <b>interact</b> with the software: to <b>input</b> data and see the <b>output</b>.','Advantages and disadvantages must be about the <b>HCI</b>, and about the <b>user in the scenario</b>.'],
+ trap:'"The battery runs out because they forgot to charge it" scores 0, because that is the device, not the HCI. "The screen display drains the battery faster" scores.',
+ cards:[['What does HCI stand for?','Human Computer Interface'],['What is the purpose of a HCI?','To let the user interact with the software, so they can input data and see the output.'],['Give one disadvantage of a HCI on a small fitness watch.','The small screen restricts how many options can be seen, so it is harder to use.']],
+ mcq:[{q:'A bank app has a HCI. What is its main purpose?',o:['To store the customer\'s money safely','To let customers interact with their account, e.g. input a payment','To connect the phone to Wi-Fi','To stop hackers getting in'],a:1,e:'The HCI is the part the customer uses to input and see information. Storage, Wi-Fi and security are not what the HCI is for.'},
+  {q:'Which answer would score a mark for a disadvantage of the HCI on a wearable fitness device?',o:['The user could lose the device','The device can be tracked','The small screen restricts the options the user can see','The battery runs out if it is not charged'],a:2,e:'Only this one is about the HCI itself. Losing it, tracking and not charging are about the device, so OCR gives 0.'}]},
+{id:'hardware',code:'2.2',title:'Hardware considerations',
+ key:['<b>Display</b>: think about the display <b>type</b> and the display <b>size</b>.','<b>Resources</b>: the HCI needs <b>memory</b> and <b>processing power</b>.','A small screen means bigger buttons, less on each screen and a simple layout.'],
+ trap:'If asked for a display hardware consideration, only <b>type</b> or <b>size</b> score. "Operating system" is software, so it scores 0.',
+ cards:[['Name the two display hardware considerations.','Display type and display size.'],['Name two hardware resources a HCI needs.','Memory and processing power.'],['How does a small display change the HCI design?','Fewer items on each screen and bigger buttons, so it is not cluttered.']],
+ mcq:[{q:'Which of these is a display hardware consideration for a HCI?',o:['Operating system','Size','Voice','Spreadsheet'],a:1,e:'Display hardware considerations are only type and size. An operating system is software.'},
+  {q:'Which hardware resource should be considered when designing an app registration screen?',o:['Processing power','Linux','Touch','Database'],a:0,e:'Processing power (and memory) are hardware resources. Linux is an operating system, touch is an interaction method and a database is a digital platform.'}]},
+{id:'software',code:'2.3',title:'Software considerations',
+ key:['<b>Operating systems</b>: Windows, macOS, Android, iOS, Linux, Ubuntu, Unix. <b>Office is NOT one.</b>','<b>Digital platforms</b>: e.g. spreadsheet or database (for numbers and records), website, mobile app.','<b>Mobile app</b>: small screen, so a vertical layout and big buttons. <b>Website</b>: different screen sizes and browsers, so it must be responsive.'],
+ trap:'"The cloud", Google Drive and Office 365 do not score as a digital platform. Name the actual software, e.g. a <b>spreadsheet</b> or <b>database</b> (brand names like Excel are fine).',
+ cards:[['Unix is an example of what?','An operating system.'],['Which digital platform would store stock records?','A database or a spreadsheet (e.g. Access, Excel).'],['How does a website affect HCI design?','It is viewed on different screen sizes and browsers, so the HCI must be responsive and not cluttered.']],
+ mcq:[{q:'Which of these is NOT an operating system?',o:['Android','Excel','macOS','Ubuntu'],a:1,e:'Excel is spreadsheet software (a digital platform). The others are operating systems.'},
+  {q:'Unix is an example of which of these?',o:['A digital platform','A user interaction method','An operating system','A hardware resource'],a:2,e:'Unix is an operating system, like Linux and Ubuntu. Digital platforms are things like spreadsheets and databases.'},
+  {q:'A shop wants a HCI to store its customer records. Which digital platform should it use?',o:['The cloud','Office 365','A database','Google Drive'],a:2,e:'A database stores records. The cloud, Drive and Office 365 are places or suites, not the software itself, so OCR gives 0.'}]},
+{id:'interact',code:'2.4',title:'User interaction methods',
+ key:['Five methods: <b>gesture, keyboard, mouse, touch, voice</b>.','<b>Voice</b> helps people who use assistive technology. <b>Mouse</b> is precise, so there is less chance of selecting the wrong option.','<b>Touch</b> is hard with gloves, large fingers or a disability affecting the hands. <b>Keyboard</b> is familiar but slow for people who do not use one much.'],
+ trap:'An "explain" answer needs a point AND a reason: "Touch is hard with gloves <b>so</b> the user may select the wrong button." The point alone gets only 1 mark.',
+ cards:[['Name the five user interaction methods.','Gesture, keyboard, mouse, touch and voice.'],['Which method helps people who use assistive technology?','Voice.'],['Give one disadvantage of touch on a mobile app.','The user may be wearing gloves, so it is hard to select the buttons on the screen.']],
+ mcq:[{q:'Which interaction method reduces the chances of selecting an incorrect option?',o:['Voice','Gesture','Mouse','Touch'],a:2,e:'A mouse pointer is precise, so the user is less likely to click the wrong option.'},
+  {q:'A person wants to use a smartwatch HCI while running and cannot look at the screen. Which method suits them best, other than touch?',o:['Keyboard','Mouse','Voice','Spreadsheet'],a:2,e:'Voice is hands-free and needs no screen. A watch has no keyboard or mouse, and a spreadsheet is not an interaction method.'}]}
+];
+const L=['A','B','C','D'];
+const TOTAL=T.reduce((a,t)=>a+t.mcq.length,0);
+const ALL=T.flatMap(t=>t.cards.map(c=>({code:t.code,title:t.title,q:c[0],a:c[1]})));
+const FC=T.length,END=T.length+1;
+let cur=0,fcI=0,flip=false,fcSeen=false;
+const ans=T.map(t=>t.mcq.map(()=>null));
+let seen=[];
+try{const s=JSON.parse(localStorage.getItem('hci-rev')||'null');if(s&&s.ans&&s.ans.length===T.length){s.ans.forEach((a,i)=>{ans[i]=T[i].mcq.map((_,j)=>a[j]===undefined?null:a[j])});seen=s.seen||[]}}catch(e){}
+const save=()=>{try{localStorage.setItem('hci-rev',JSON.stringify({ans,seen}))}catch(e){}};
+const view=document.getElementById('view'),steps=document.getElementById('steps'),bar=document.getElementById('bar');
+const done=i=>ans[i].every(x=>x!==null);
+function drawSteps(){
+ steps.innerHTML=T.map((t,i)=>`<button class="step${done(i)?' done':''}" data-s="${i}" aria-current="${cur===i}"><span>${t.code}</span>${t.title}</button>`).join('')+
+  `<button class="step${fcSeen?' done':''}" data-s="${FC}" aria-current="${cur===FC}"><span>Recall</span>Flashcards</button>`+
+  `<button class="step" data-s="${END}" aria-current="${cur===END}"><span>Finish</span>Score</button>`;
+ const n=T.reduce((a,_,i)=>a+ans[i].filter(x=>x!==null).length,0);
+ bar.style.width=(n/TOTAL*100)+'%';
+}
+function drawFc(){
+ const c=ALL[fcI];
+ return `<div class="fc${flip?' flip':''}" id="fc"><div><span class="tag">${c.code} ${c.title}</span>${flip?`<div class="a">${c.a}</div>`:`<div class="q">${c.q}</div>`}</div></div>
+ <div class="fcbar"><button class="btn" id="prevFc"${fcI===0?' disabled':''}>Previous</button><button class="btn main" id="flipB">${flip?'Show question':'Show answer'}</button><button class="btn" id="nextFc">${fcI===ALL.length-1?'Start again':'Next card'}</button><span class="count">Card ${fcI+1} of ${ALL.length}</span></div>`;
+}
+function drawMcq(i){
+ const m=T[cur].mcq[i],a=ans[cur][i];
+ return `<div class="mcq"><p>${i+1}. ${m.q}</p><div class="opts">${m.o.map((o,j)=>{
+   const cls=a===null?'':(j===m.a?' right':(j===a?' wrong':''));
+   const mark=a===null?'':(j===m.a?' ✓':(j===a?' ✗':''));
+   return `<button class="opt${cls}" data-q="${i}" data-o="${j}"${a!==null?' disabled':''}><span class="l">${L[j]}</span><span>${o}${mark}</span></button>`}).join('')}</div>
+ <div class="fb${a!==null?' show '+(a===m.a?'right':'wrong'):''}">${a===null?'':(a===m.a?'<b>✓ Correct.</b> ':'<b>✗ Not quite.</b> The answer is '+L[m.a]+'. ')+m.e}</div></div>`;
+}
+function draw(){
+ drawSteps();
+ if(cur===FC){
+  view.innerHTML=`<div class="head">${icons.cards}<div><small>All topics · about 2 minutes</small><h2>Flashcards</h2></div></div>
+  <p style="margin:0 0 14px;color:var(--soft)">Say the answer in your head first, then check it.</p><div id="fcw">${drawFc()}</div>
+  <div class="nav"><button class="btn" id="prev">Back</button><button class="btn main" id="next">See my score</button></div>`;
+  return;
+ }
+ if(cur===END){
+  const sc=ans.reduce((s,a,i)=>s+a.filter((x,j)=>x===T[i].mcq[j].a).length,0);
+  const miss=T.filter((t,i)=>ans[i].some((x,j)=>x!==T[i].mcq[j].a)).map(t=>t.code+' '+t.title);
+  view.innerHTML=`<div class="end"><h2 style="margin:0;font-weight:600">Your score</h2><div class="score">${sc} / ${TOTAL}</div>
+  <p>${miss.length?'Look again at: <b>'+miss.join(', ')+'</b>':'All correct. You are ready for the test.'}</p></div>
+  <h3>Three things to do in the test</h3><div class="tips"><div><b>Use the scenario.</b> Name the app, the watch or the customer in every Section B answer.</div><div><b>Point + reason.</b> Use "because" or "so" in every explain and describe answer.</div><div><b>About the HCI.</b> Disadvantages must be about the screen and interface, not losing or charging the device.</div></div>
+  <div class="nav"><button class="btn" id="prev">Back</button><button class="btn main" id="reset">Start again</button></div>`;
+  return;
+ }
+ const t=T[cur];
+ view.innerHTML=`<div class="head">${icons[t.id]}<div><small>Topic ${t.code} · about 2 minutes</small><h2>${t.title}</h2></div></div>
+ <h3>Know these 3 things</h3><ul class="key">${t.key.map(k=>`<li>${k}</li>`).join('')}</ul>
+ <div class="trap"><b>Exam trap</b>${t.trap}</div>
+ <h3>Quick check</h3>${t.mcq.map((_,i)=>drawMcq(i)).join('')}
+ <div class="nav"><button class="btn" id="prev"${cur===0?' style="visibility:hidden"':''}>Back</button><button class="btn main" id="next">${cur===T.length-1?'Go to flashcards':'Next topic'}</button></div>`;
+}
+function go(i){cur=i;if(i!==FC){fcI=0;}flip=false;draw();window.scrollTo({top:0,behavior:'smooth'})}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.s!==undefined)return go(+b.dataset.s);
+ if(b.id==='next')return go(cur+1);
+ if(b.id==='prev')return go(cur-1);
+ if(b.id==='reset'){T.forEach((t,i)=>ans[i]=t.mcq.map(()=>null));save();return go(0)}
+ if(b.id==='flipB'){flip=!flip;document.getElementById('fcw').innerHTML=drawFc();document.getElementById('flipB').focus();return}
+ if(b.id==='prevFc'){fcI=Math.max(0,fcI-1);flip=false;document.getElementById('fcw').innerHTML=drawFc();document.getElementById('prevFc').focus();return}
+ if(b.id==='nextFc'){fcI=(fcI+1)%ALL.length;flip=false;if(fcI===0||fcI===ALL.length-1){fcSeen=true;drawSteps()}document.getElementById('fcw').innerHTML=drawFc();document.getElementById('nextFc').focus();return}
+ if(b.dataset.q!==undefined){const q=+b.dataset.q;if(ans[cur][q]!==null)return;ans[cur][q]=+b.dataset.o;save();
+  const y=window.scrollY;draw();window.scrollTo(0,y);}
+});
+draw();
+}
+</script>
+</body>
+</html>
